@@ -1,0 +1,51 @@
+<header class="navbar">
+  <div class="container">
+    <!-- Logo remplaçant le texte et l'icône -->
+    <a routerLink="/" class="logo">
+      <img src="assets\logo sang.jpg" alt="BloodDonor" class="logo-image">
+    </a>
+
+    <!-- Navigation Desktop -->
+    <nav class="nav-desktop">
+      <ul class="nav-links">
+        <li><a routerLink="/" routerLinkActive="active" class="nav-link" [routerLinkActiveOptions]="{ exact: true }">Accueil</a></li>
+        <li><a routerLink="/about" routerLinkActive="active" class="nav-link">À propos</a></li>
+        <li><a routerLink="/donneur" routerLinkActive="active" class="nav-link">Donneurs</a></li>
+        <li><a routerLink="/centre" routerLinkActive="active" class="nav-link">Centres</a></li>
+        <li><a routerLink="/faq" routerLinkActive="active" class="nav-link">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <!-- Boutons d'action -->
+    <div class="nav-actions">
+      <a routerLink="/login" class="btn btn-outline">Se connecter</a>
+      <a href="/form" class="btn btn-primary">reserver votre premier don ➔
+      </a>
+    </div>
+
+    <!-- Menu Mobile (toggle) -->
+    <button class="menu-toggle" aria-label="Menu">
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+  </div>
+
+  <!-- Navigation Mobile -->
+  <nav class="nav-mobile">
+    <div class="mobile-menu-container">
+      <ul class="nav-links">
+        <li><a routerLink="/" class="nav-link">Accueil</a></li>
+        <li><a routerLink="/about" class="nav-link">À propos</a></li>
+        <li><a routerLink="/donneur" class="nav-link">Donneurs</a></li>
+        <li><a routerLink="/centre" class="nav-link">Centres</a></li>
+        <li><a routerLink="/faq" class="nav-link">FAQ</a></li>
+      </ul>
+      <div class="mobile-auth">
+        <a routerLink="/login" class="btn btn-outline">Se connecter</a>
+        <a routerLink="/formulaire" class="btn btn-primary">reserver votre premier don ➔
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>

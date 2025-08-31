@@ -1,0 +1,52 @@
+<div class="login-container">
+  <form class="login-form" #loginForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
+      <h2>Connexion</h2>
+
+    <div class="form-group">
+      <input
+        type="cin"
+        name="cin"
+        [(ngModel)]="cin"
+        #cinRef="ngModel"
+        placeholder="numéro cin"
+        required
+        cin
+      />
+      <div *ngIf="cinRef.invalid && cinRef.touched" class="error">
+        Email invalide.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <input
+        type="username"
+        name="username"
+        [(ngModel)]="username"
+        #usernameRef="ngModel"
+        placeholder=" nom d'utilisateur"
+        required
+        username
+      />
+      <div *ngIf="usernameRef.invalid && usernameRef.touched" class="error">
+        Email invalide.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        #passwordRef="ngModel"
+        placeholder="Mot de passe"
+        required
+        minlength="6"
+      />
+      <div *ngIf="passwordRef.invalid && passwordRef.touched" class="error">
+        Le mot de passe doit contenir au moins 6 caractères.
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="loginForm.invalid">Se connecter</button>
+  </form>
+</div>

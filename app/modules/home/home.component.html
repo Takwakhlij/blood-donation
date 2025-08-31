@@ -1,0 +1,113 @@
+<!-- Slider d'images -->
+<!-- Hero Section with Background Image -->
+<section class="hero">
+  <div class="hero-overlay"></div> <!-- New overlay div for opacity control -->
+  <div class="hero-content">
+    <h1>Donner son sang,<br>c'est sauver des vies</h1>
+    <p class="subtitle">Rejoignez notre communauté de donneurs et faites la différence aujourd'hui</p>
+    <div class="cta-buttons">
+      <button class="btn-donate" (click)="navigateToForm()">Je veux donner</button>
+      <button class="btn-learn" (click)="navigateToAbout()">En savoir plus</button>
+    </div>
+  </div>
+</section>
+
+<section class="benefits">
+  <h2 class="section-title">Pourquoi donner son sang ?</h2>
+  <p class="section-subtitle">Un simple don peut sauver jusqu'à 3 vies</p>
+
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="card-icon">❤️</div>
+      <h3>Sauver des vies</h3>
+      <p>Votre don est essentiel pour les patients atteints de maladies graves, les accidentés et les femmes en couches.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="card-icon">🩺</div>
+      <h3>Bilan de santé</h3>
+      <p>Chaque don inclut un examen médical gratuit et des analyses de dépistage.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="card-icon">🔄</div>
+      <h3>Renouvellement</h3>
+      <p>Le corps reconstitue rapidement le volume sanguin donné, sans aucun risque.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="process-container">
+    <h2 class="section-title">Comment se déroule un don ?</h2>
+
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="step-number">1</div>
+        <h3>Inscription</h3>
+        <p>Présentez votre pièce d'identité et remplissez le questionnaire médical</p>
+      </div>
+
+      <div class="timeline-step">
+        <div class="step-number">2</div>
+        <h3>Entretien médical</h3>
+        <p>Un médecin vérifie votre éligibilité et répond à vos questions</p>
+      </div>
+
+      <div class="timeline-step">
+        <div class="step-number">3</div>
+        <h3>Prélèvement</h3>
+        <p>Le don lui-même ne dure que 8 à 10 minutes</p>
+      </div>
+
+      <div class="timeline-step">
+        <div class="step-number">4</div>
+        <h3>Collation</h3>
+        <p>Un temps de repos avec boisson et encas vous est offert</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="video-stats">
+  <div class="video-stats-container">
+    <div class="video-wrapper">
+      <div class="video-overlay">
+        <button class="play-button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+      </div>
+      <iframe src="https://www.youtube.com/embed/Vc6O2DHob_Q" title="Importance du don de sang" allowfullscreen></iframe>
+    </div>
+
+    <div class="stats-content">
+      <h2 class="section-title">Votre don fait toute la différence</h2>
+      <p class="section-text">Chaque année, des milliers de vies dépendent de la générosité des donneurs. Le sang ne peut être fabriqué artificiellement - chaque don compte.</p>
+
+      <div class="impact-stats">
+        <div class="impact-stat">
+          <div class="stat-number" data-count="200000">0</div>
+          <div class="stat-label">Besoins annuels</div>
+          <div class="stat-bar">
+            <div class="stat-progress" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="impact-stat">
+          <div class="stat-number" data-count="182000">0</div>
+          <div class="stat-label">Dons collectés</div>
+          <div class="stat-bar">
+            <div class="stat-progress" style="width: 91%"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-outline">Voir notre impact</button>
+    </div>
+  </div>
+</section>

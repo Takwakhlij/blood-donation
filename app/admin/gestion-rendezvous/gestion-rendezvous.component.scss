@@ -1,0 +1,281 @@
+// Variables de couleur modernes
+$primary-color: #4361ee;
+$secondary-color: #3f37c9;
+$accent-color: #4cc9f0;
+$success-color: #4ade80;
+$warning-color: #fbbf24;
+$danger-color: #f87171;
+$light-bg: #f8fafc;
+$dark-text: #1e293b;
+$medium-text: #64748b;
+$light-text: #94a3b8;
+$border-color: #e2e8f0;
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+.rendezvous-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: $light-bg;
+  min-height: 100vh;
+
+  .rendezvous-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: $dark-text;
+      margin: 0;
+      position: relative;
+      padding-bottom: 0.5rem;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, $primary-color, $accent-color);
+        border-radius: 2px;
+      }
+    }
+
+    .rendezvous-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      button {
+        border-radius: $radius-sm;
+        padding: 0.625rem 1.25rem;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: $transition;
+        box-shadow: $shadow-sm;
+
+        &[color="primary"] {
+          background-color: $primary-color;
+          color: white;
+
+          &:hover {
+            background-color: darken($primary-color, 5%);
+            box-shadow: $shadow-md;
+            transform: translateY(-1px);
+          }
+        }
+
+        &[color="accent"] {
+          background-color: white;
+          color: $primary-color;
+          border: 1px solid $border-color;
+
+          &:hover {
+            background-color: darken(white, 2%);
+            box-shadow: $shadow-md;
+          }
+        }
+
+        mat-icon {
+          font-size: 1.125rem;
+          width: auto;
+          height: auto;
+        }
+      }
+    }
+  }
+
+  .search-field {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 2rem;
+
+    mat-form-field {
+      width: 100%;
+
+      .mat-form-field-outline {
+        background-color: white;
+        border-radius: $radius-sm;
+      }
+
+      .mat-form-field-wrapper {
+        padding-bottom: 0;
+      }
+
+      input {
+        font-size: 0.9375rem;
+      }
+
+      .mat-icon-button {
+        color: $medium-text;
+        transition: $transition;
+
+        &:hover {
+          color: $dark-text;
+        }
+      }
+    }
+  }
+
+  .formulaire-ajout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+    border: 1px solid $border-color;
+
+    mat-form-field {
+      width: 100%;
+
+      .mat-form-field-outline {
+        background-color: $light-bg;
+      }
+    }
+
+    button[mat-raised-button] {
+      grid-column: 1 / -1;
+      justify-self: end;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .table-container {
+    background: white;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+    overflow: hidden;
+    border: 1px solid $border-color;
+    transition: $transition;
+
+    &:hover {
+      box-shadow: $shadow-md;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 800px;
+
+      th {
+        background-color: $light-bg;
+        color: $dark-text;
+        font-weight: 600;
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 1rem 1.25rem;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      td {
+        color: $medium-text;
+        padding: 1rem 1.25rem;
+        font-size: 0.9375rem;
+        border-bottom: 1px solid $border-color;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr:hover td {
+        background-color: rgba($primary-color, 0.03);
+      }
+
+      .action-icons {
+        display: flex;
+        gap: 0.5rem;
+
+        button {
+          width: 36px;
+          height: 36px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          transition: $transition;
+
+          &:hover {
+            background-color: rgba($primary-color, 0.1);
+            transform: scale(1.1);
+          }
+
+          img {
+            filter: opacity(0.7);
+            transition: $transition;
+          }
+
+          &:hover img {
+            filter: opacity(1);
+          }
+        }
+      }
+
+      mat-select {
+        width: 140px;
+        font-size: 0.875rem;
+
+        .mat-select-value {
+          color: $dark-text;
+          font-weight: 500;
+        }
+
+        &[value="confirmé"] .mat-select-value {
+          color: $success-color;
+        }
+
+        &[value="annulé"] .mat-select-value {
+          color: $danger-color;
+        }
+      }
+    }
+  }
+
+  .no-data {
+    text-align: center;
+    padding: 3rem;
+    color: $medium-text;
+    font-size: 1rem;
+    background: white;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+    margin-top: 1rem;
+  }
+
+  // Animation pour les transitions
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .table-container, .formulaire-ajout {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+}

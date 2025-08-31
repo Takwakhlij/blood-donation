@@ -1,0 +1,27 @@
+<mat-card class="p-4">
+    <h2>Réserver un rendez-vous</h2>
+  
+    <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+      <!-- Centre -->
+      <mat-form-field appearance="fill" class="w-full mb-3">
+        <mat-label>Centre de don</mat-label>
+        <mat-select formControlName="centre">
+          <mat-option *ngFor="let centre of centres" [value]="centre">{{ centre }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <!-- Date -->
+      <mat-form-field appearance="fill" class="w-full mb-3">
+        <mat-label>Date du rendez-vous</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="date" />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+  
+      <!-- Bouton -->
+      <button mat-raised-button color="primary" type="submit" [disabled]="!reservationForm.valid">
+        Réserver
+      </button>
+    </form>
+  </mat-card>
+  

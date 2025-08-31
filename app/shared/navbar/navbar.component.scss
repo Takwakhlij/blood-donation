@@ -1,0 +1,272 @@
+/* Header Variables */
+$primary-red: #e63946;
+$dark-blue: #1d3557;
+$white: #ffffff;
+$light-gray: #f8f9fa;
+$medium-gray: #e9ecef;
+$dark-gray: #495057;
+
+/* Base Navbar Styles */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: $white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+  border-bottom: 1px solid $medium-gray;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+/* Logo Styles */
+.logo {
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    height: 100%; // Prend toute la hauteur du container
+  }
+
+  &:hover {
+    transform: translateX(5px);
+  }
+}
+.logo-image {
+  height: 40px; // Taille ajustable
+  width: auto;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-image {
+    height: 32px; // Taille légèrement réduite sur mobile
+  }
+}
+
+/* Desktop Navigation */
+.nav-desktop .nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: $dark-gray;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.75rem 0;
+  position: relative;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: $primary-red;
+  }
+
+  &.active {
+    color: $primary-red;
+    font-weight: 600;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: $primary-red;
+      border-radius: 3px 3px 0 0;
+    }
+  }
+}
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.25rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-outline {
+  color: $primary-red;
+  border: 2px solid $primary-red;
+  background: transparent;
+
+  &:hover {
+    background: rgba(230, 57, 70, 0.1);
+  }
+}
+
+.btn-primary {
+  color: $white;
+  background: $primary-red;
+  margin-left: 0.75rem;
+  border: 2px solid $primary-red;
+
+  &:hover {
+    background: darken($primary-red, 8%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(230, 57, 70, 0.2);
+  }
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: rgba(29, 53, 87, 0.1);
+  }
+}
+
+.menu-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: $dark-blue;
+  margin: 3px 0;
+  transition: all 0.3s ease;
+}
+
+/* Mobile Navigation */
+.nav-mobile {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  background: $white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-150%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  z-index: 999;
+  padding: 1.5rem 0;
+  border-top: 1px solid $medium-gray;
+
+  &.active {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.mobile-menu-container {
+  padding: 0 1.5rem;
+}
+
+.nav-mobile .nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-mobile .nav-links li {
+  margin-bottom: 0.75rem;
+}
+
+.nav-mobile .nav-link {
+  display: block;
+  padding: 0.75rem 0;
+  font-size: 1.1rem;
+}
+
+.mobile-auth {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $medium-gray;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.mobile-auth .btn {
+  flex: 1;
+  padding: 0.75rem;
+  font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-actions .btn-outline,
+  .nav-actions .btn-primary {
+    display: none; // Hide desktop buttons on small screen
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-mobile {
+    display: block;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 70px); // Full screen height minus navbar
+    background: $white;
+    z-index: 999;
+    overflow-y: auto;
+  }
+
+  .mobile-menu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-mobile .nav-links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-auth {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mobile-auth .btn {
+    width: 100%;
+  }
+}

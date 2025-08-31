@@ -1,0 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600&display=swap");
+.form-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+  font-family: "Segoe UI", sans-serif;
+}
+.form-container fieldset {
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+.form-container fieldset legend {
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding: 0 0.5rem;
+}
+.form-container .row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.form-container label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.form-container label input,
+.form-container label select,
+.form-container label textarea {
+  margin-top: 0.3rem;
+  padding: 0.5rem;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  background: #f9f9f9;
+  transition: border-color 0.2s;
+}
+.form-container label input:focus,
+.form-container label select:focus,
+.form-container label textarea:focus {
+  border-color: #d32f2f;
+  outline: none;
+  background: #fff;
+}
+.form-container label textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+.form-container input[type=radio] {
+  margin-right: 0.5rem;
+  accent-color: #d32f2f;
+}
+.form-container .btn-submit {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  display: block;
+  margin: auto;
+}
+.form-container .btn-submit:hover {
+  background-color: #b71c1c;
+}

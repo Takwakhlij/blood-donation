@@ -1,0 +1,228 @@
+/* donneur.component.scss */
+/* Variables */
+$primary-blue: #4c5157;          // Bleu doux principal
+$secondary-green: #a0d468;       // Vert doux secondaire
+$accent-red: #ed5565;            // Rouge pour accents
+$light-bg: #f5f7fa;              // Fond très clair
+$white: #ffffff;
+$text-dark: #2e363e;             // Texte foncé
+$text-medium: #656d78;           // Texte moyen
+
+/* Mixins */
+@mixin card-style {
+  background: $white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* Base Styles */
+.donors-page {
+  font-family: 'Open Sans', sans-serif;
+  color: $text-dark;
+  line-height: 1.6;
+  background-color: $light-bg;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* Hero Section */
+.donor-hero {
+  background: linear-gradient(135deg, $primary-blue 0%, darken($primary-blue, 10%) 100%);
+  color: $white;
+  text-align: center;
+  padding: 6rem 1rem;
+  
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+  
+  .subtitle {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    opacity: 0.9;
+  }
+}
+
+.cta-button {
+  display: inline-block;
+  background: $white;
+  color: $primary-blue;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  &:hover {
+    background: darken($white, 5%);
+    box-shadow: 0 5px 20px rgba(176, 86, 86, 0.15);
+  }
+}
+
+/* Benefits Section */
+.benefits-section {
+  background: $white;
+  padding: 4rem 0;
+  
+  h2 {
+    text-align: center;
+    color: $primary-blue;
+    margin-bottom: 3rem;
+    font-size: 2.2rem;
+  }
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.benefit-card {
+  @include card-style;
+  padding: 2rem;
+  text-align: center;
+  border-top: 4px solid $secondary-green;
+  
+  .benefit-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $primary-blue;
+    margin-bottom: 1rem;
+  }
+  
+  h3 {
+    color: $text-dark;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+  
+  p {
+    color: $text-medium;
+    line-height: 1.7;
+  }
+}
+
+/* Process Section */
+.process-section {
+  background: $light-bg;
+  padding: 4rem 0;
+  
+  h2 {
+    text-align: center;
+    color: $primary-blue;
+    margin-bottom: 3rem;
+    font-size: 2.2rem;
+  }
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.step {
+  @include card-style;
+  padding: 2rem;
+  
+  .step-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: $accent-red;
+      color: $white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-right: 1rem;
+      flex-shrink: 0;
+    }
+    
+    h3 {
+      color: $text-dark;
+      font-size: 1.3rem;
+    }
+  }
+  
+  p {
+    color: $text-medium;
+    line-height: 1.7;
+    padding-left: 3.5rem;
+  }
+}
+
+/* Eligibility Section */
+.eligibility-section {
+  padding: 4rem 0;
+  background: $white;
+  
+  h2 {
+    text-align: center;
+    color: $primary-blue;
+    margin-bottom: 3rem;
+    font-size: 2.2rem;
+  }
+}
+
+.eligibility-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.eligibility-card {
+  @include card-style;
+  padding: 1.5rem;
+  text-align: center;
+  border-top: 4px solid $secondary-green;
+  
+  h3 {
+    color: $accent-red;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+  }
+  
+  p {
+    color: $text-medium;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .donor-hero {
+    padding: 4rem 1rem;
+    
+    h1 {
+      font-size: 2.2rem;
+    }
+    
+    .subtitle {
+      font-size: 1.2rem;
+    }
+  }
+  
+  .process-steps .step p {
+    padding-left: 0;
+  }
+}

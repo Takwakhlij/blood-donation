@@ -1,0 +1,110 @@
+<!-- donneur.component.html -->
+<div class="donors-page">
+  <!-- Hero Section -->
+  <section class="donor-hero" style="background-image: url('https://i.pinimg.com/736x/9d/45/49/9d454940158927f93f3577f9bbbc7a4b.jpg');">
+    <div class="container">
+      <h1 style="color:black" >Devenez Donneur de Sang</h1>
+      <p class="subtitle" style="color: black;">Un geste simple qui sauve des vies</p>
+      <a routerLink="/form" class="cta-button">Je m'inscris maintenant</a>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits-section">
+    <div class="container">
+      <h2>Les avantages du don de sang</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-number">01</div>
+          <h3>Sauver des vies</h3>
+          <p>Votre don peut aider jusqu'à trois patients différents en besoin de transfusion sanguine.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-number">02</div>
+          <h3>Bilan de santé</h3>
+          <p>Chaque don comprend un contrôle gratuit de votre tension et de votre taux d'hémoglobine.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-number">03</div>
+          <h3>Renouvellement</h3>
+          <p>Le don stimule la production de nouvelles cellules sanguines par votre organisme.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="process-section">
+    <div class="container">
+      <h2>Le déroulement en 3 étapes</h2>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-header">
+            <div class="step-number">1</div>
+            <h3>Inscription et questionnaire</h3>
+          </div>
+          <p>Présentez votre pièce d'identité et répondez à un questionnaire médical confidentiel (15 minutes).</p>
+        </div>
+        <div class="step">
+          <div class="step-header">
+            <div class="step-number">2</div>
+            <h3>Entretien médical</h3>
+          </div>
+          <p>Un professionnel de santé vérifie votre tension, votre taux d'hémoglobine et discute de votre questionnaire.</p>
+        </div>
+        <div class="step">
+          <div class="step-header">
+            <div class="step-number">3</div>
+            <h3>Prélèvement</h3>
+          </div>
+          <p>Le prélèvement lui-même dure environ 10 minutes pour recueillir 450ml de sang, avec du matériel stérile à usage unique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eligibility Section -->
+  <section class="eligibility-section">
+    <div class="container">
+      <h2>Critères d'éligibilité</h2>
+      <div class="eligibility-cards">
+        <div class="eligibility-card">
+          <h3>Âge</h3>
+          <p>Entre 18 et 70 ans (premier don avant 60 ans)</p>
+        </div>
+        <div class="eligibility-card">
+          <h3>Poids</h3>
+          <p>Minimum 50 kilogrammes</p>
+        </div>
+        <div class="eligibility-card">
+          <h3>Fréquence</h3>
+          <p>Jusqu'à 6 dons par an pour les hommes, 4 pour les femmes</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="donors-list">
+  <div class="container">
+    <h2>Liste des donneurs</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let donneur of donneurs">
+          <td>{{ donneur.nom }}</td>
+          <td>{{ donneur.email }}</td>
+          <td>
+            <button (click)="modifierDonneur(donneur)">Éditer</button>
+            <button (click)="supprimerDonneur(donneur)">Supprimer</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

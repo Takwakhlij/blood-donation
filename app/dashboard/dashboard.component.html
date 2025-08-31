@@ -1,0 +1,30 @@
+<div class="dashboard-container">
+    <h2>Tableau de bord Admin</h2>
+  
+    <div class="card-grid">
+      <mat-card class="dashboard-card" (click)="navigateTo('gestion-donneurs')">
+        <h3>Gérer les Donneurs</h3>
+        <p>Voir, modifier ou supprimer les donneurs.</p>
+      </mat-card>
+  
+      <mat-card class="dashboard-card" (click)="navigateTo('gestion-rendezvous')">
+        <h3>Gérer les Rendez-vous</h3>
+        <p>Consulter ou planifier les rendez-vous.</p>
+      </mat-card>
+  
+      <mat-card class="dashboard-card" (click)="navigateTo('gerer-formulaire')">
+        <h3>Formulaires</h3>
+        <p>Voir/modifier l’état des formulaires.</p>
+      </mat-card>
+  
+      <mat-card class="dashboard-card" (click)="navigateTo('gererstock')">
+        <h3>gérer les stocks</h3>
+        <p>mettre a jours le stock.</p>
+      </mat-card>
+      <mat-card class="dashboard-card" (click)="navigateTo('noteadmin')">
+        <h3>les notes</h3>
+        <p>les notes entre le admins</p>
+      </mat-card>
+    </div>
+  </div>
+  

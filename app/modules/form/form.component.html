@@ -1,0 +1,186 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form-container">
+  <!-- Identité -->
+  <h1>Formulaire à remplir :</h1>
+  <fieldset>
+    <legend>Identité</legend>
+    <div class="row">
+      <label>
+        <input type="radio" value="Mme" formControlName="civilite" /> Mme
+      </label>
+      <label>
+        <input type="radio" value="Mlle" formControlName="civilite" /> Mlle
+      </label>
+      <label>
+        <input type="radio" value="Mr" formControlName="civilite" /> Mr
+      </label>
+    </div>
+    <div class="row">
+      <label>Nom<input formControlName="nom" /></label>
+      <label>Prénom<input formControlName="prenom" /></label>
+    </div>
+    <div class="row">
+      <label>Tél<input formControlName="telephone" maxlength="8" /></label>
+      <label>Date de naissance<input type="date" formControlName="naissance" /></label>
+    </div>
+    <div class="row">
+      <label>CIN<input formControlName="cin" /></label>
+      <label>Ville<input formControlName="ville" /></label>
+    </div>
+    <div class="row">
+      <label>Adresse<input formControlName="adresse" /></label>
+      <label>Code postal<input formControlName="codePostal" maxlength="5" /></label>
+    </div>
+  </fieldset>
+
+  <!-- Type de donneur -->
+  <fieldset>
+    <legend>Type de donneur</legend>
+    <label>
+      <input type="radio" value="volontaire" formControlName="donType" /> Volontaire
+    </label>
+    <label>
+      <input type="radio" value="familial" formControlName="donType" /> Familial
+    </label>
+  </fieldset>
+
+  <!-- Questionnaire Médical -->
+  <fieldset>
+    <legend>Questionnaire médical</legend>
+    <div class="row">
+      <label>Groupage antérieur
+        <select formControlName="grpAnte">
+          <option value="">-- Choisir --</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+          <option>O+</option><option>O-</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Nb. de dons antérieurs<input type="number" formControlName="nbDons" /></label>
+      <label>Date dernier don<input type="date" formControlName="dateDernierDon" /></label>
+    </div>
+    <label>Si non, raison<textarea formControlName="raisonDon"></textarea></label>
+
+    <!-- ATCDS médicaux -->
+    <div class="row">
+      <label>ATCD chirurgical
+        <input type="radio" value="oui" formControlName="atcdChir" /> Oui
+        <input type="radio" value="non" formControlName="atcdChir" /> Non
+      </label>
+      <label>Notion d'hospitalisation
+        <input type="radio" value="oui" formControlName="hosp" /> Oui
+        <input type="radio" value="non" formControlName="hosp" /> Non
+      </label>
+    </div>
+    <label *ngIf="registerForm.get('hosp')?.value === 'oui'">
+      Précisez et date<textarea formControlName="hospDetail"></textarea>
+    </label>
+
+    <div class="row">
+      <label>Prise médicamenteuse
+        <input type="radio" value="oui" formControlName="medic" /> Oui
+        <input type="radio" value="non" formControlName="medic" /> Non
+      </label>
+      <label *ngIf="registerForm.get('medic')?.value === 'oui'">
+        Précisez<textarea formControlName="medicDetail"></textarea>
+      </label>
+    </div>
+
+    <div class="row">
+      <label>Infection
+        <input type="radio" value="oui" formControlName="infection" /> Oui
+        <input type="radio" value="non" formControlName="infection" /> Non
+      </label>
+      <label *ngIf="registerForm.get('infection')?.value === 'oui'">
+        Précisez<textarea formControlName="infectionDetail"></textarea>
+      </label>
+    </div>
+
+    <div class="row">
+      <label>Autres maladies
+        <input type="radio" value="oui" formControlName="autresMaladies" /> Oui
+        <input type="radio" value="non" formControlName="autresMaladies" /> Non
+      </label>
+      <label *ngIf="registerForm.get('autresMaladies')?.value === 'oui'">
+        Précisez<textarea formControlName="autresDetail"></textarea>
+      </label>
+    </div>
+
+    <!-- Vaccination avec formGroupName -->
+    <div formGroupName="vaccination">
+      <div class="row">
+        <label>Type de vaccination<input formControlName="type" /></label>
+        <label>Date<input type="date" formControlName="date" /></label>
+      </div>
+    </div>
+
+    <!-- Comportement -->
+    <div class="row">
+      <label>Voyage < 3 ans
+        <input type="radio" value="oui" formControlName="voyage" /> Oui
+        <input type="radio" value="non" formControlName="voyage" /> Non
+      </label>
+      <label *ngIf="registerForm.get('voyage')?.value === 'oui'">Pays
+        <select formControlName="paysVoyage">
+          <option value="">-- Choisir --</option>
+          <option>Tunisie</option>
+          <option>France</option>
+        </select>
+      </label>
+    </div>
+    <label *ngIf="registerForm.get('voyage')?.value === 'oui'">Date
+      <input type="date" formControlName="dateVoyage" />
+    </label>
+
+    <div class="row">
+      <label>Tatouages
+        <input type="radio" value="oui" formControlName="tatouage" /> Oui
+        <input type="radio" value="non" formControlName="tatouage" /> Non
+      </label>
+      <label *ngIf="registerForm.get('tatouage')?.value === 'oui'">
+        Date<input type="date" formControlName="dateTatouage" />
+      </label>
+    </div>
+
+    <div class="row">
+      <label>Partenaires multiples
+        <input type="radio" value="oui" formControlName="partenaires" /> Oui
+        <input type="radio" value="non" formControlName="partenaires" /> Non
+      </label>
+      <label>Toxicomanie
+        <input type="radio" value="oui" formControlName="toxicomanie" /> Oui
+        <input type="radio" value="non" formControlName="toxicomanie" /> Non
+      </label>
+    </div>
+
+    <!-- Spécifique femme -->
+    <fieldset>
+      <legend>Spécifique Femme</legend>
+      <div class="row">
+        <label>Accouchement < 6 mois
+          <input type="radio" value="oui" formControlName="accouchement" /> Oui
+          <input type="radio" value="non" formControlName="accouchement" /> Non
+        </label>
+        <label>Période menstruelle
+          <input type="radio" value="oui" formControlName="menstruelle" /> Oui
+          <input type="radio" value="non" formControlName="menstruelle" /> Non
+        </label>
+      </div>
+      <div class="row">
+        <label>Allaitement < 6 mois
+          <input type="radio" value="oui" formControlName="allaitement" /> Oui
+          <input type="radio" value="non" formControlName="allaitement" /> Non
+        </label>
+        <label>Avortement < 6 mois
+          <input type="radio" value="oui" formControlName="avortement" /> Oui
+          <input type="radio" value="non" formControlName="avortement" /> Non
+        </label>
+      </div>
+      <label>Nombre de grossesses<input type="number" formControlName="nbGrossesse" min="0" /></label>
+    </fieldset>
+  </fieldset>
+
+  <button type="submit" class="btn-submit">Envoyer</button>
+</form>

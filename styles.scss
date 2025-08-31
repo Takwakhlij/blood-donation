@@ -1,0 +1,27 @@
+:root {
+    --primary: #cf1313;
+    --primary-dark: #8c1414;
+    --secondary: #e3f2fd;
+    --white: #ffffff;
+    --gray-light: #23252620;
+    --text: #333333;
+  }
+  
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--gray-light);
+    color: var(--text);
+  }
+  
+  button {
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    &:hover {
+      transform: scale(1.05);
+      background-color: var(--primary-dark);
+    }
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  

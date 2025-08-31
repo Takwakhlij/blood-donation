@@ -1,0 +1,85 @@
+.noteadmin-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fff;
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .note-input {
+      width: 100%;
+    }
+
+    button {
+      align-self: flex-end;
+    }
+  }
+
+  .note-card {
+    margin-top: 20px;
+    background: #f1f1f1;
+
+    mat-card-content {
+      font-size: 16px;
+      p {
+        margin: 0 0 8px;
+      }
+
+      .timestamp {
+        color: #888;
+        font-size: 12px;
+      }
+    }
+
+    mat-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      button {
+        position: relative;
+
+        span {
+          font-size: 12px;
+          margin-left: 4px;
+        }
+
+        i.bx {
+          font-size: 22px;
+          color: #666;
+          transition: all 0.3s ease;
+        }
+
+        i.active {
+          color: #2196f3;
+          transform: scale(1.2);
+        }
+
+        img.icon-love {
+          width: 22px;
+          height: 22px;
+          opacity: 0.6;
+          transition: all 0.3s ease;
+        }
+
+        img.icon-love.active {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+
+        &:hover i,
+        &:hover img.icon-love {
+          opacity: 0.9;
+        }
+      }
+    }
+  }
+}

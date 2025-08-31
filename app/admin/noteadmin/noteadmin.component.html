@@ -1,0 +1,56 @@
+<div class="noteadmin-container">
+  <h2>📝 Notes des Admins</h2>
+
+  <!-- Formulaire d'ajout de note -->
+  <form (ngSubmit)="addNote()" class="note-form">
+    <mat-form-field appearance="fill" class="note-input">
+      <mat-label>Ajouter une note</mat-label>
+      <textarea matInput [(ngModel)]="newNote" name="noteText" required></textarea>
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit">Ajouter</button>
+  </form>
+
+  <mat-divider></mat-divider>
+
+  <!-- Affichage des notes -->
+  <mat-card *ngFor="let note of notes" class="note-card">
+    <mat-card-content>
+      <p>{{ note.text }}</p>
+      <small class="timestamp">{{ note.timestamp | date: 'short' }}</small>
+    </mat-card-content>
+    <mat-card-actions>
+    
+ <!-- Love -->
+ <button mat-icon-button (click)="react(note, 'love')" [disabled]="note.reactions.love">
+  <img
+    class="icon-love"
+    src="https://cdn-icons-png.flaticon.com/128/18513/18513816.png"
+    alt="Love"
+    [class.active]="note.reactions.love"
+  />
+  <span *ngIf="note.reactions.loveCount > 0">{{ note.reactions.loveCount }}</span>
+</button>
+    
+
+      <!-- Love -->
+      <button mat-icon-button (click)="react(note, 'love')" [disabled]="note.reactions.love">
+        <img
+          class="icon-love"
+          src="https://cdn-icons-png.flaticon.com/128/13466/13466143.png"
+          alt="Love"
+          [class.active]="note.reactions.love"
+        />
+        <span *ngIf="note.reactions.loveCount > 0">{{ note.reactions.loveCount }}</span>
+      </button>
+
+      <!-- Supprimer -->
+   <!-- Supprimer -->
+<button mat-icon-button color="warn" (click)="deleteNote(note)">
+  <img
+    src="https://cdn-icons-png.flaticon.com/128/73/73806.png"
+    alt="Supprimer"
+    width="24"
+    height="24"
+  />
+</button>
+
